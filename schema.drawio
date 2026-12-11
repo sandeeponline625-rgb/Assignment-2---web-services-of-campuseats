@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-11T12:00:00.000Z" agent="OpenAI ChatGPT" version="24.7.17" type="device">
+  <diagram id="service-design" name="Database ERD">
+    <mxGraphModel dx="2800" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2800" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bg" value="" style="rounded=0;fillColor=#F7FAFC;strokeColor=#F7FAFC;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="2800" height="1600" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary_IDENTITY_&amp;_PROFILE" value="IDENTITY &amp; PROFILE | SERVICE OWNERSHIP" style="swimlane;startSize=56;horizontal=1;html=1;rounded=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#235789;strokeWidth=2;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="50" y="145" width="500" height="1370" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_1" value="identity.users&amp;lt;br&amp;gt;PK user_id : UUID&amp;lt;br&amp;gt;full_name : VARCHAR(120)&amp;lt;br&amp;gt;email : VARCHAR(255) UNIQUE&amp;lt;br&amp;gt;phone : VARCHAR(25)&amp;lt;br&amp;gt;password_hash : TEXT&amp;lt;br&amp;gt;role : VARCHAR(24)&amp;lt;br&amp;gt;account_status : VARCHAR(20)&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ&amp;lt;br&amp;gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#235789;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="68" y="245" width="464" height="327" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_2" value="identity.addresses&amp;lt;br&amp;gt;PK address_id : UUID&amp;lt;br&amp;gt;FK user_id -&amp;gt; identity.users.user_id : UUID&amp;lt;br&amp;gt;label : VARCHAR(60)&amp;lt;br&amp;gt;building : VARCHAR(120)&amp;lt;br&amp;gt;room_or_unit : VARCHAR(40)&amp;lt;br&amp;gt;campus : VARCHAR(100)&amp;lt;br&amp;gt;delivery_notes : TEXT&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#235789;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="68" y="606" width="464" height="296" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary_CATALOGUE" value="CATALOGUE | SERVICE OWNERSHIP" style="swimlane;startSize=56;horizontal=1;html=1;rounded=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#2D6F91;strokeWidth=2;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="600" y="145" width="500" height="1370" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_4" value="catalogue.vendors&amp;lt;br&amp;gt;PK vendor_id : UUID&amp;lt;br&amp;gt;EXT owner_user_ref : UUID&amp;lt;br&amp;gt;vendor_name : VARCHAR(140)&amp;lt;br&amp;gt;description : TEXT&amp;lt;br&amp;gt;phone : VARCHAR(25)&amp;lt;br&amp;gt;campus_location : VARCHAR(160)&amp;lt;br&amp;gt;is_open : BOOLEAN&amp;lt;br&amp;gt;accepts_pickup : BOOLEAN&amp;lt;br&amp;gt;accepts_delivery : BOOLEAN&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2D6F91;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="618" y="245" width="464" height="358" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_5" value="catalogue.menu_items&amp;lt;br&amp;gt;PK item_id : UUID&amp;lt;br&amp;gt;FK vendor_id -&amp;gt; catalogue.vendors.vendor_id : UUID&amp;lt;br&amp;gt;item_name : VARCHAR(140)&amp;lt;br&amp;gt;description : TEXT&amp;lt;br&amp;gt;category : VARCHAR(80)&amp;lt;br&amp;gt;price : NUMERIC(10,2)&amp;lt;br&amp;gt;is_available : BOOLEAN&amp;lt;br&amp;gt;stock_quantity : INTEGER NULL&amp;lt;br&amp;gt;prep_time_minutes : INTEGER&amp;lt;br&amp;gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2D6F91;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="618" y="637" width="464" height="358" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_6" value="catalogue.reservations&amp;lt;br&amp;gt;PK reservation_id : UUID&amp;lt;br&amp;gt;EXT customer_ref : UUID&amp;lt;br&amp;gt;FK vendor_id -&amp;gt; catalogue.vendors.vendor_id : UUID&amp;lt;br&amp;gt;status : VARCHAR(20)&amp;lt;br&amp;gt;expires_at : TIMESTAMPTZ&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2D6F91;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="618" y="1029" width="464" height="234" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_7" value="catalogue.reservation_items&amp;lt;br&amp;gt;PK/FK reservation_id -&amp;gt; catalogue.reservations.reservation_id : UUID&amp;lt;br&amp;gt;PK/FK item_id -&amp;gt; catalogue.menu_items.item_id : UUID&amp;lt;br&amp;gt;quantity : INTEGER&amp;lt;br&amp;gt;unit_price_snapshot : NUMERIC(10,2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2D6F91;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="618" y="1297" width="464" height="172" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary_ORDERING" value="ORDERING | SERVICE OWNERSHIP" style="swimlane;startSize=56;horizontal=1;html=1;rounded=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#0B7A75;strokeWidth=2;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="145" width="500" height="1370" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_9" value="ordering.orders&amp;lt;br&amp;gt;PK order_id : UUID&amp;lt;br&amp;gt;EXT customer_ref : UUID&amp;lt;br&amp;gt;EXT vendor_ref : UUID&amp;lt;br&amp;gt;EXT reservation_ref : UUID&amp;lt;br&amp;gt;EXT payment_ref : UUID NULL&amp;lt;br&amp;gt;EXT fulfilment_ref : UUID NULL&amp;lt;br&amp;gt;fulfilment_mode : VARCHAR(24)&amp;lt;br&amp;gt;EXT address_ref : UUID NULL&amp;lt;br&amp;gt;address_snapshot : JSONB NULL&amp;lt;br&amp;gt;order_status : VARCHAR(24)&amp;lt;br&amp;gt;subtotal : NUMERIC(10,2)&amp;lt;br&amp;gt;tax_amount : NUMERIC(10,2)&amp;lt;br&amp;gt;total_amount : NUMERIC(10,2)&amp;lt;br&amp;gt;currency : CHAR(3)&amp;lt;br&amp;gt;special_instructions : TEXT&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ&amp;lt;br&amp;gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B7A75;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1168" y="245" width="464" height="575" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_10" value="ordering.order_items&amp;lt;br&amp;gt;PK/FK order_id -&amp;gt; ordering.orders.order_id : UUID&amp;lt;br&amp;gt;PK line_no : INTEGER&amp;lt;br&amp;gt;EXT item_ref : UUID&amp;lt;br&amp;gt;item_name_snapshot : VARCHAR(140)&amp;lt;br&amp;gt;quantity : INTEGER&amp;lt;br&amp;gt;unit_price : NUMERIC(10,2)&amp;lt;br&amp;gt;line_total : NUMERIC(10,2)&amp;lt;br&amp;gt;special_request : TEXT NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B7A75;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1168" y="854" width="464" height="296" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_11" value="ordering.order_status_history&amp;lt;br&amp;gt;PK event_id : UUID&amp;lt;br&amp;gt;FK order_id -&amp;gt; ordering.orders.order_id : UUID&amp;lt;br&amp;gt;from_status : VARCHAR(24) NULL&amp;lt;br&amp;gt;to_status : VARCHAR(24)&amp;lt;br&amp;gt;EXT changed_by_ref : UUID NULL&amp;lt;br&amp;gt;note : TEXT NULL&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B7A75;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1168" y="1184" width="464" height="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary_PAYMENT" value="PAYMENT | SERVICE OWNERSHIP" style="swimlane;startSize=56;horizontal=1;html=1;rounded=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#805B27;strokeWidth=2;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="145" width="500" height="1370" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_13" value="payments.payment_attempts&amp;lt;br&amp;gt;PK payment_id : UUID&amp;lt;br&amp;gt;EXT order_ref : UUID&amp;lt;br&amp;gt;amount : NUMERIC(10,2)&amp;lt;br&amp;gt;currency : CHAR(3)&amp;lt;br&amp;gt;EXT payment_method_ref : VARCHAR(180)&amp;lt;br&amp;gt;payment_status : VARCHAR(24)&amp;lt;br&amp;gt;provider_reference : VARCHAR(180) NULL&amp;lt;br&amp;gt;idempotency_key : VARCHAR(120) UNIQUE&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ&amp;lt;br&amp;gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#805B27;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1718" y="245" width="464" height="358" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_14" value="payments.payment_events&amp;lt;br&amp;gt;PK event_id : UUID&amp;lt;br&amp;gt;FK payment_id -&amp;gt; payments.payment_attempts.payment_id : UUID&amp;lt;br&amp;gt;event_type : VARCHAR(40)&amp;lt;br&amp;gt;provider_event_ref : VARCHAR(180) NULL&amp;lt;br&amp;gt;event_details : JSONB NULL&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#805B27;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1718" y="637" width="464" height="234" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary_FULFILMENT" value="FULFILMENT | SERVICE OWNERSHIP" style="swimlane;startSize=56;horizontal=1;html=1;rounded=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#4C6678;strokeWidth=2;fontStyle=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="2250" y="145" width="500" height="1370" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_16" value="fulfilment.fulfilments&amp;lt;br&amp;gt;PK fulfilment_id : UUID&amp;lt;br&amp;gt;EXT order_ref : UUID UNIQUE&amp;lt;br&amp;gt;EXT vendor_ref : UUID&amp;lt;br&amp;gt;fulfilment_mode : VARCHAR(24)&amp;lt;br&amp;gt;fulfilment_status : VARCHAR(24)&amp;lt;br&amp;gt;customer_name_snapshot : VARCHAR(120)&amp;lt;br&amp;gt;customer_contact_snapshot : VARCHAR(80)&amp;lt;br&amp;gt;delivery_address_snapshot : JSONB NULL&amp;lt;br&amp;gt;pickup_code : VARCHAR(20) NULL&amp;lt;br&amp;gt;estimated_ready_at : TIMESTAMPTZ NULL&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ&amp;lt;br&amp;gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C6678;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="2268" y="245" width="464" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_17" value="fulfilment.fulfilment_events&amp;lt;br&amp;gt;PK event_id : UUID&amp;lt;br&amp;gt;FK fulfilment_id -&amp;gt; fulfilment.fulfilments.fulfilment_id : UUID&amp;lt;br&amp;gt;status : VARCHAR(24)&amp;lt;br&amp;gt;EXT actor_user_ref : UUID NULL&amp;lt;br&amp;gt;note : TEXT NULL&amp;lt;br&amp;gt;created_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C6678;strokeWidth=2;fontColor=#263746;fontSize=12;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="2268" y="699" width="464" height="234" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
